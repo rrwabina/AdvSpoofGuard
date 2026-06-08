@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+outputs/
+data/
+*.pth
+*.pt
+eval_results.json
+.DS_Store
+*.egg-info/
+dist/
+build/

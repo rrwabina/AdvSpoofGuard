@@ -1,0 +1,29 @@
+# OT-CycleGAN config (paper Sec. 3.2, 4.2)
+seed: 42
+device: cuda
+output_dir: outputs/otcyclegan/replay_attack
+
+model:
+  input_nc: 3
+  output_nc: 3
+  ngf: 64
+  ndf: 64
+  n_blocks: 9
+  n_layers_d: 3
+
+data:
+  image_size: 256
+  num_workers: 4
+  # CycleGAN layout: domain A = spoof/attack, domain B = bonafide
+  domain_a: data/Replay_Attack/cyclegan/train/A
+  domain_b: data/Replay_Attack/cyclegan/train/B
+
+training:
+  epochs: 200
+  batch_size: 1
+  lr: 0.0002
+  beta1: 0.5
+  gamma: 10.0
+  lr_decay_start: 100
+  lr_decay_epochs: 100
+  save_every: 10

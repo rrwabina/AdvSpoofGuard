@@ -1,0 +1,23 @@
+# Ablation: cycle consistency weight gamma=10 (paper optimal, Sec. 5.2.5)
+seed: 42
+device: cuda
+output_dir: outputs/ablations/gamma_10
+
+model:
+  n_blocks: 9
+  ngf: 64
+  ndf: 64
+
+data:
+  image_size: 256
+  domain_a: data/OULU_NPU/cyclegan/train/A
+  domain_b: data/OULU_NPU/cyclegan/train/B
+
+training:
+  epochs: 200
+  batch_size: 1
+  lr: 0.0002
+  gamma: 10.0
+  lr_decay_start: 100
+  lr_decay_epochs: 100
+  save_every: 10
